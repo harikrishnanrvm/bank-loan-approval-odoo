@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ===================== -->
+    <!-- Tree View (List View) -->
+    <!-- ===================== -->
+    <record id="view_loan_application_tree" model="ir.ui.view">
+        <field name="name">loan.application.tree</field>
+        <field name="model">loan.application</field>
+        <field name="arch" type="xml">
+            <tree string="Loan Applications">
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="applicant_income"/>
+                <field name="loan_amount"/>
+                <field name="prediction"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ================= -->
+    <!-- Form View -->
+    <!-- ================= -->
+    <record id="view_loan_application_form" model="ir.ui.view">
+    <field name="name">loan.application.form</field>
+    <field name="model">loan.application</field>
+    <field name="arch" type="xml">
+        <form string="Loan Application">
+
+            <!-- Header -->
+            <header>
+                <field name="prediction"
+                       widget="statusbar"
+                       statusbar_visible="approved,rejected"/>
+                <button name="action_predict_loan"
+                            string="Predict Loan Approval"
+                            type="object"
+                            class="btn-primary"/>
+            </header>
+
+            <sheet>
+
+                <!-- Title -->
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" readonly="1"/>
+                    </h1>
+                </div>
+
+                <!-- ===================== -->
+                <!-- Applicant Information -->
+                <!-- ===================== -->
+                <separator string="Applicant Information"/>
+
+                <group>
+                    <group>
+                        <field name="salutation"/>
+                        <field name="applicant_name"/>
+                    </group>
+                </group>
+
+                <!-- ===================== -->
+                <!-- Personal Details -->
+                <!-- ===================== -->
+                <separator string="Personal Details"/>
+
+                <group>
+                    <group>
+                        <field name="gender"/>
+                        <field name="married"/>
+                        <field name="dependents"/>
+                    </group>
+                    <group>
+                        <field name="education"/>
+                        <field name="self_employed"/>
+                    </group>
+                </group>
+
+                <!-- ===================== -->
+                <!-- Financial Details -->
+                <!-- ===================== -->
+                <separator string="Financial Details"/>
+
+                <group>
+                    <group>
+                        <field name="applicant_income"/>
+                        <field name="coapplicant_income"/>
+                        <field name="loan_amount"/>
+                    </group>
+                    <group>
+                        <field name="loan_term_years"/>
+                        <field name="credit_history"/>
+                        <field name="property_area"/>
+                    </group>
+                </group>
+
+                <!-- ===================== -->
+                <!-- Prediction Result -->
+                <!-- ===================== -->
+                <separator string="Prediction Result"/>
+
+                <group>
+                    <field name="prediction" readonly="1"/>
+                </group>
+
+
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+    <!-- ================= -->
+    <!-- Sequence -->
+    <!-- ================= -->
+    <record id="seq_loan_application" model="ir.sequence">
+        <field name="name">Loan Application</field>
+        <field name="code">loan.application</field>
+        <field name="prefix">LA-</field>
+        <field name="padding">5</field>
+    </record>
+
+    <!-- ================= -->
+    <!-- Action -->
+    <!-- ================= -->
+    <record id="action_loan_application" model="ir.actions.act_window">
+        <field name="name">Loan Applications</field>
+        <field name="res_model">loan.application</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ================= -->
+    <!-- Menu -->
+    <!-- ================= -->
+    <menuitem id="menu_loan_root"
+              name="Loan Approval"
+              sequence="10"/>
+
+    <menuitem id="menu_loan_application"
+              name="Loan Applications"
+              parent="menu_loan_root"
+              action="action_loan_application"
+              sequence="10"/>
+
+</odoo>

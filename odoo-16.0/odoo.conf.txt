@@ -1,0 +1,14 @@
+[options]
+; This is the password that allows database operations:
+admin_passwd = pgadmin
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = password
+addons_path = D:\sem5\Project\Bank Loan Approval Prediction\odoo-16.0\addons,D:\sem5\Project\Bank Loan Approval Prediction/custom_addons
+
+; The TCP port on which the server will listen (default 8069):
+xmlrpc_port = 8069
+; Log file path:
+;logfile = D:\sem5\Project\Bank Loan Approval Prediction\log\odoo-server.log
+max_cron_threads = 0
